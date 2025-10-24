@@ -1,0 +1,74 @@
+﻿@rendermode InteractiveServer
+
+<div class="border rounded-3 p-3">
+    <div class="fw-bold fs-5 mb-2">
+        Задачи
+        <button class="btn btn-primary btn-sm" @onclick="OpenModal">Добавить задачу</button>
+    </div>
+    @foreach(var task in UserTasks)
+    {
+        <div class="mb-3">
+            <UserTaskListItem UserTask="task" OnDelete="HandleDelete" />
+        </div>
+    }
+</div>
+@if (isModalOpen)
+{
+    <div class="modal fade show d-block" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добавить новую задачу</h5>
+                    <div class="btn-close" @onclick="CloseModal"></div>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label>Название</label>
+                        <input class="form-control" @bind="newTask.Title" />
+                    </div>
+                    <div class="mb-2">
+                        <label>Описание</label>
+                        <textarea class="form-control" @bind="newTask.Description"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="btn btn-secondary" @onclick="CloseModal">Отмена</div>
+                    <div class="btn btn-primary" @onclick="AddTask">Добавить</div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public List<UserTask> UserTasks { get; set; }
+
+    private bool isModalOpen = false;
+    private UserTask newTask = new UserTask();
+
+    private void OpenModal()
+    {
+        newTask = new UserTask();
+        isModalOpen = true;
+    }
+
+    private void CloseModal()
+    {
+        isModalOpen = false;
+    }
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask.Title))
+        {
+            newTask.Status = StatusEnum.ACTIVE;
+            UserTasks.Add(newTask);
+            isModalOpen = false;
+        }
+    }
+
+    private void HandleDelete(UserTask task)
+    {
+        UserTasks.Remove(task);
+    }
+}

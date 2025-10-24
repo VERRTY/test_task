@@ -1,0 +1,41 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<task.Components.Shared.UserTask.UserTaskList UserTasks="userTasks" />
+
+
+
+@code {
+    List<UserTask> userTasks;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        userTasks = new List<UserTask>()
+        {
+            new UserTask()
+            {
+                Title = "Разработать приложение «Менеджер задач» на Blazor Server с базовым CRUD-функционалом",
+                Description = " Обязательный функционал Добавление новых задач Отметка выполненных задач Удаление задач Фильтрация задач: все / активные / выполненные",
+                Status = StatusEnum.ACTIVE
+            },
+            new UserTask()
+            {
+                Title = "dasd",
+                Description = " asdasd",
+                Status = StatusEnum.ACTIVE
+            },
+            new UserTask()
+            {
+                Title = "dasd",
+                Description = " asdasd",
+                Status = StatusEnum.ACTIVE
+            },
+        };
+        
+        
+        
+    }
+}
